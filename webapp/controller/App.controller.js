@@ -33,6 +33,7 @@ sap.ui.define(
 
           employees: [],
 
+          employeeCount: 0,
           selectedIndex: -1,
 
           buttonText: "Add employee",
@@ -107,6 +108,8 @@ sap.ui.define(
         // Refresh the model so the table updates immediately.
         oModel.refresh();
 
+        oModel.setProperty("/employeeCount", aEmployees.length);
+
         // Clear the input fields after Save/Update.
         oModel.setProperty("/employee", {
           name: "",
@@ -139,6 +142,8 @@ sap.ui.define(
               aEmployees.splice(iIndex, 1); // Remove the employee from the array
               // Refresh the model
               oModel.refresh();
+
+              oModel.setProperty("/employeeCount", aEmployees.length);
             } else {
               MessageToast.show("Deletion cancelled.");
             }

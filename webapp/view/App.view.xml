@@ -79,27 +79,30 @@
                              icon="sap-icon://add"
                              press=".onAddEmployee"/>
                             
-                            <HBox 
-                            class="sapUiSmallMarginTop"
-                            justifyContent="SpaceBetween"
-                            alignItems="Center">
+                            <HBox
+                                justifyContent="SpaceBetween"
+                                alignItems="End"
+                                width="100%"
+                                class="sapUiMediumMarginTop sapUiSmallMarginBottom">
 
+                               <SearchField
+                                id="searchEmployee"
+                                width="18rem"
+                                placeholder="Search Employee"
+                                liveChange=".onSearchEmployee"/>
+
+                                <Button
+                               text="Sort by Name"
+                               icon="sap-icon://sort"
+                               press=".onSortEmployee"
+                               type="Transparent"/>
+                            </HBox>
                             
-                            <SearchField
-                            id="searchEmployee"
-                            width="20rem"
-                            placeholder="Search Employee"
-                            liveChange=".onSearchEmployee"
-                            class="sapUiSmallMarginTop"/>
-
-                            <Button 
-                            text="Sort by Name"
-                            icon="sap-icon://sort"
-                            press=".onSortEmployee"
-                            class="sapUiTinyMarginTop"
-                            ></Button>
-
-
+                           <HBox class="sapUiTinyMarginBottom">
+                              <ObjectStatus
+                                icon="sap-icon://group"
+                                text="Total Employees: {/employeeCount}"
+                                state="Success"/>
                             </HBox>
 
 <!-- ===================================================== -->
