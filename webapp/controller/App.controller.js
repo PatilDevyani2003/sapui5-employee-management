@@ -6,6 +6,7 @@ sap.ui.define(
     "sap/ui/model/json/JSONModel",
     "sap/ui/model/Filter",
     "sap/ui/model/FilterOperator",
+    "sap/ui/model/Sorter",
   ],
 
   function (
@@ -15,6 +16,7 @@ sap.ui.define(
     JSONModel,
     Filter,
     FilterOperator,
+    Sorter,
   ) {
     "use strict";
 
@@ -34,6 +36,7 @@ sap.ui.define(
           selectedIndex: -1,
 
           buttonText: "Add employee",
+          sortDescending: false,
         };
 
         var oModel = new JSONModel(oData); //Create JSON Object -> Create JSON Model -> Attach Model to View
@@ -185,6 +188,23 @@ sap.ui.define(
         });
 
         oBinding.filter(oCombinedFilter);
+      },
+
+      onSortEmployee: function () {
+        var oModel = this.getView().getModel();
+
+        var bDescending = oModel.getProperty("/sortDescending");
+
+        var oTable = this.byId("employeeTable");
+
+        var oBinding = oTable.getBinding("items");
+
+        var oSorter = new Sorter("name", bDescending);
+
+        oBinding.sort(oSorter);
+
+        // Toggle the sorting order for the next click
+        oModel.setProperty("/sortDescending", !bDescending);
       },
     });
   },

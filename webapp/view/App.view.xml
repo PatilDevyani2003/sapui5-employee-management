@@ -70,7 +70,7 @@
                                 value="{/employee/salary}"   
                                 placeholder="Enter Salary"/>
 
-                            <!-- Button -->
+                            
                             <Button
                              id="btnSaveEmployee"
                                width="100%"
@@ -79,13 +79,28 @@
                              icon="sap-icon://add"
                              press=".onAddEmployee"/>
                             
+                            <HBox 
+                            class="sapUiSmallMarginTop"
+                            justifyContent="SpaceBetween"
+                            alignItems="Center">
 
+                            
                             <SearchField
                             id="searchEmployee"
                             width="20rem"
                             placeholder="Search Employee"
                             liveChange=".onSearchEmployee"
                             class="sapUiSmallMarginTop"/>
+
+                            <Button 
+                            text="Sort by Name"
+                            icon="sap-icon://sort"
+                            press=".onSortEmployee"
+                            class="sapUiTinyMarginTop"
+                            ></Button>
+
+
+                            </HBox>
 
 <!-- ===================================================== -->
 <!-- Employee Details Table -->
