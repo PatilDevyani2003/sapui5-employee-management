@@ -1,0 +1,220 @@
+<mvc:View
+    controllerName="com.devyani.employeemanagement.controller.App"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <App id="app">
+
+        <pages>
+
+            <Page
+                id="page"
+            >
+
+                <content>
+                <Panel
+                 class="sapUiResponsiveMargin"
+                 width="40rem">
+
+                    <VBox class="sapUiSmallMargin">
+
+                         <HBox alignItems="Center">
+
+                             <core:Icon
+                               src="sap-icon://employee"
+                               size="2rem"
+                               color="#0a6ed1"
+                               class="sapUiTinyMarginEnd"/>
+
+                            <Title
+                                text="Employee Management"
+                                level="H2"/>
+
+                         </HBox>
+
+                       <Text
+                         text="Add, update and manage employee details"
+                          class="sapUiSmallMarginBegin"/>
+
+                    </VBox>
+                     <VBox class="sapUiSmallMargin">
+                        <items>
+ <!-- ===================================================== -->
+<!-- Employee Input Form -->
+<!-- ===================================================== -->
+                            <Label text="Employee Name"
+                            design="Bold"/>
+                       
+
+                            <Input
+                                id="empName"
+                                value="{/employee/name}"     
+                                placeholder="Enter Employee Name"/>
+
+                            <!-- Department -->
+                            <Label text="Department"
+                            design="Bold"/>
+
+                            <Input
+                                id="department"
+                                value="{/employee/department}"    
+                                placeholder="Enter Department"/>
+
+                            <!-- Salary -->
+                            <Label text="Salary"
+                            design="Bold"/>
+
+                            <Input
+                                id="salary"
+                                value="{/employee/salary}"   
+                                placeholder="Enter Salary"/>
+
+                            <!-- Button -->
+                            <Button
+                             id="btnSaveEmployee"
+                               width="100%"
+                              type="Emphasized"
+                             text="{/buttonText}"
+                             icon="sap-icon://add"
+                             press=".onAddEmployee"/>
+                            
+
+                            <SearchField
+                            id="searchEmployee"
+                            width="20rem"
+                            placeholder="Search Employee"
+                            liveChange=".onSearchEmployee"
+                            class="sapUiSmallMarginTop"/>
+
+<!-- ===================================================== -->
+<!-- Employee Details Table -->
+<!-- ===================================================== -->
+                            
+                            <Table
+                                id="employeeTable"
+                                items="{/employees}">     <!-- Aggregation Binding -->
+
+                                <columns>
+                                    
+                                    <Column>
+
+                                        <HBox
+                                          justifyContent="Center"
+                                          alignItems="Center">
+
+                                          <core:Icon
+                                            src="sap-icon://person-placeholder"
+                                             class="sapUiTinyMarginEnd"/>
+
+                                         <Label
+                                           text="Name"  
+                                           design="Bold"/>
+
+                                         </HBox>
+                                    </Column>
+
+                                    <Column>
+                                    
+                                    <HBox justifyContent="Center"
+                                    alignItems="Center">
+                                    <core:Icon
+                                    src="sap-icon://building"
+                                    class="sapUiTinyMarginEnd"/>
+                                    <Label
+                                         text="Department"
+                                        design="Bold"/>
+                                    </HBox>
+                                    </Column>
+
+                                    <Column>
+                                    
+                                    <HBox justifyContent="Center"
+                                    alignItems="Center">
+                                    <core:Icon
+                                    src="sap-icon://money-bills"
+                                    class="sapUiTinyMarginEnd"/>
+                                    <Label
+                                        text="Salary"
+                                        design="Bold"/>
+                                    </HBox>
+                                    </Column>
+
+                                    <Column >
+                                    
+                                    <HBox justifyContent="Center"
+                                    alignItems="Center">
+                                    <core:Icon
+                                    src="sap-icon://action"
+                                    class="sapUiTinyMarginEnd"/>
+                                    <Label
+                                      text ="Action"
+                                      design="Bold"/>
+                                    </HBox>
+                                    </Column>
+
+                                </columns>
+
+                                <items>
+
+                                    <ColumnListItem>
+
+                                        <cells>
+                                            <HBox alignItems="Center" >
+                                            <core:Icon src="sap-icon://person-placeholder"
+                                            class="sapUiTinyMarginEnd"/>
+                                            <Text text="{name}"/>
+
+                                            </HBox>
+
+                                            <Text text="{department}"/>
+
+                                            <Text text="{salary}"/>
+                                          
+                                          <HBox
+                                           justifyContent="Center"
+                                           alignItems="Center"
+                                           renderType="Bare">
+
+
+                                          <Button
+                                          id="btnEditEmployee"
+                                          class="sapUiTinyMarginEnd"
+                                           icon="sap-icon://edit"
+                                           tooltip="Edit Employee"
+                                
+                                           type="Emphasized"
+                                            press=".onEditEmployee"/>
+
+                                            <Button
+                                               id="btnDeleteEmployee"
+                                               class="sapUiTinyMarginBegin"
+                                               icon="sap-icon://delete"
+                                               tooltip="Delete Employee"
+                                               type="Reject"
+                                               press=".onDeleteEmployee"/>
+                                
+                                          </HBox>
+                                        </cells>
+
+                                    </ColumnListItem>
+
+                                </items>
+
+                            </Table>
+
+                        </items>
+
+                    </VBox>
+
+                    </Panel>
+
+                </content>
+
+            </Page>
+
+        </pages>
+
+    </App>
+
+</mvc:View>
